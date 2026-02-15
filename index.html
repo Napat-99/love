@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Luxury Valentine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap');
+        
+        body {
+            background: radial-gradient(circle, #fff5f7 0%, #fce4ec 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .font-romance {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* กล่องของขวัญ */
+        .gift-box {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 50;
+        }
+
+        .box-disappear {
+            opacity: 0;
+            transform: scale(0.2) translateY(-200px) rotate(15deg);
+            pointer-events: none;
+        }
+
+        /* ช่อดอกไม้ */
+        #bouquet-display {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        #bouquet-display.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* ตกแต่งรูปภาพช่อดอกไม้ */
+        .flower-frame {
+            width: 450px;
+            height: 550px; /* ปรับให้เห็นทรงช่อถือชัดเจนขึ้น */
+            max-width: 85vw;
+            max-height: 70vh;
+            object-fit: cover;
+            border: 15px solid white;
+            border-radius: 20px; /* ทรงสี่เหลี่ยมขอบมนดูทันสมัยกว่าวงกลม */
+            box-shadow: 0 30px 60px -12px rgba(244, 114, 182, 0.5);
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #f472b6;
+            pointer-events: none;
+            z-index: 10;
+            animation: floatUp 3s ease-in forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: scale(1.2); }
+            100% { transform: translate(var(--x), -600px) rotate(var(--r)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gift-click" class="gift-box flex flex-col items-center group" onclick="openSurprise()">
+        <div class="w-full h-14 bg-[#ff4d6d] rounded-t-md relative z-20 shadow-lg border-b-2 border-[#ffb7c5] transition-transform group-hover:-translate-y-2">
+            <div class="absolute left-1/2 -translate-x-1/2 w-10 h-full bg-[#fff0f3] opacity-80"></div>
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-8 bg-[#ff85a1] rounded-full shadow-md border-2 border-white"></div>
+        </div>
+        <div class="w-[92%] h-44 bg-[#ff758f] rounded-b-md relative shadow-2xl flex items-center justify-center">
+            <div class="absolute w-10 h-full bg-[#fff0f3] opacity-80 shadow-inner"></div>
+            <span class="text-white font-semibold tracking-widest text-xs uppercase z-10 animate-pulse">Open for Love</span>
+        </div>
+    </div>
+
+    <div id="bouquet-display">
+        <h1 class="font-romance text-[#c9184a] text-6xl md:text-8xl mb-8 drop-shadow-sm">
+            Happy Valentine's Day
+        </h1>
+        
+        <img src="images/Gemini_Generated_Image_k3u8i9k3u8i9k3u8.png" 
+             alt="Gemini Generated Luxury Bouquet" 
+             class="flower-frame animate__animated animate__fadeIn">
+        
+        <p class="mt-8 text-[#ff4d6d] font-semibold tracking-[0.4em] uppercase text-xs">
+            Exclusively for you
+        </p>
+    </div>
+
+    <script>
+        function openSurprise() {
+            const box = document.getElementById('gift-click');
+            box.classList.add('box-disappear');
+
+            const display = document.getElementById('bouquet-display');
+            setTimeout(() => {
+                display.classList.add('active');
+                launchHearts();
+            }, 600);
+        }
+
+        function launchHearts() {
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = ['❤️', '💖', '🌸', '✨', '💕'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '90vh';
+                
+                const moveX = (Math.random() - 0.5) * 400 + 'px';
+                const rotate = Math.random() * 360 + 'deg';
+                
+                heart.style.setProperty('--x', moveX);
+                heart.style.setProperty('--r', rotate);
+                heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
